@@ -39,6 +39,9 @@ jobs:
           git config user.name "tieba-bot"
           git config user.email "bot@users.noreply.github.com"
           mkdir -p notes state
+          latest=$(ls -t notes/*.md 2>/dev/null | grep -v latest | head -1)
+          [ -n "$latest" ] && cp "$latest" notes/latest.md
+
           git add -A notes state || true
           git commit -m "notes: $(date -u +%F)" || echo "没有新笔记"
           git pull --rebase --autostash || true
