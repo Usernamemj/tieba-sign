@@ -20,7 +20,7 @@ MODEL = (os.environ.get("LLM_MODEL") or "glm-4-flash").strip()
 
 FORUMS = [x.strip() for x in (os.environ.get("LEARN_FORUMS") or "火影忍者手游吧").split(",") if x.strip()]
 MAX_THREADS_PER_FORUM = 40
-MAX_ITEMS = 5
+MAX_ITEMS = 15
 MAX_AGE_HOURS = 72
 MAX_POST_CHARS = 600
 
